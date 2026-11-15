@@ -1,0 +1,261 @@
+# Dataset configuration
+datasets:
+  - id: benign
+    name: "benign"
+    notes: "Dataset of benign repos"
+    report_path: "../../data/benign/ground_truth.txt"
+
+  - id: phishing
+    name: "phishing"
+    notes: "Dataset of phishing scams"
+    report_path: "../../data/phishing/ground_truth.txt"
+
+  - id: stargazer
+    name: "stargazer"
+    notes: "Dataset of stargazer repos"
+    report_path: "../../data/stargazer/ground_truth.txt"
+
+  - id: custom_highactivity_phish_retrain_unknown_fp_085_malicious
+    name: "custom_highactivity_phish_retrain_unknown_fp_085_malicious"
+    notes: "Retraining malicious cohort built from unknown high-confidence false positives"
+    report_path: "./output/retraining/datasets/custom_highactivity_phish_retrain_unknown_fp_085_malicious.txt"
+
+  - id: custom_highactivity_phish_retrain_unknown_fp_085_benign
+    name: "custom_highactivity_phish_retrain_unknown_fp_085_benign"
+    notes: "Retraining benign cohort paired with unknown high-confidence false positives"
+    report_path: "./output/retraining/datasets/custom_highactivity_phish_retrain_unknown_fp_085_benign.txt"
+
+
+evals:
+############################
+# STARGAZER
+############################
+- name: "Stargazer-Repo"
+  malicious: stargazer
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: true, graph: false, statistical: false, content: false }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["stargazer"]
+  random_seed: 42
+
+- name: "Stargazer-Graph"
+  malicious: stargazer
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: false, graph: true, statistical: false, content: false }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["stargazer"]
+  random_seed: 42
+
+- name: "Stargazer-Stat"
+  malicious: stargazer
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: false, graph: false, statistical: true, content: false }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["stargazer"]
+  random_seed: 42
+
+- name: "Stargazer-All"
+  malicious: stargazer
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: true, graph: true, statistical: true, content: false }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["stargazer"]
+  random_seed: 42
+
+
+############################
+# PHISHING 
+############################
+- name: "Phishing-Repo"
+  malicious: phishing
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: true, graph: false, statistical: false, content: true }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["phishing"]
+  random_seed: 42
+
+- name: "Phishing-Graph"
+  malicious: phishing
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: false, graph: true, statistical: false, content: true }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["phishing"]
+  random_seed: 42
+
+- name: "Phishing-Stat"
+  malicious: phishing
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: false, graph: false, statistical: true, content: true }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["phishing"]
+  random_seed: 42
+
+- name: "Phishing-Content"
+  malicious: phishing
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: false, graph: false, statistical: false, content: true }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["phishing"]
+  random_seed: 42
+
+- name: "Phishing-All"
+  malicious: phishing
+  benign: benign
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: true, graph: true, statistical: true, content: true }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  num_epochs: 5
+  tags: ["phishing"]
+  random_seed: 42
+
+
+variants:
+
+
+
+# Base configuration
+default_date: '2025-03-03'
+output_dir: './output'
+
+# Tail configuration
+free_tail: 120000
+premium_tail: 360000
+
+# Ground truth configuration
+ground_truth:
+  n_benign_samples: 10000
+  benign_sources:
+    - random
+    - long_tail
+    - sourcefinder
+
+# Optional retraining dataset profile for eval overrides.
+retraining_dataset_profile: "none"
+retraining_dataset_profiles:
+  unknown_fp_085:
+    source_jsonl: "./output/retraining/scam.jsonl"
+    unknown_filter:
+      set: "unknown"
+      predicted_label: 0
+      min_prediction_prob_1_exclusive: 0.85
+    eval_overrides:
+      CustomGitHubPhishingHA-ContentRepoStat-retrain:
+        malicious: custom_highactivity_phish_retrain_unknown_fp_085_malicious
+        benign: custom_highactivity_phish_retrain_unknown_fp_085_benign
+
+# VirusTotal configuration
+virustotal:
+  max_wait: 60
+  poll_interval: 0.1
+  max_workers: 8
+
+# Model configuration
+model:
+  random_state: 42
+  test_size: 0.2
+  n_estimators: 100
+  max_depth: 10
+
+# Transformer configuration 
+transformer:
+  model_name: 'answerdotai/ModernBERT-base'
+  training_method: "classification"  # Options: "classification", "contrastive_classifier"
+  num_classes: 2
+  dropout_rate: 0
+  max_length: 85
+  embedding_dim: 768
+  projection_dim: 32
+  freeze_bert: true
+  inference_batch_size: 128
+  training:
+    use_pretrained: false
+    regularizer: l2
+    batch_size: 364                      # Reduced from 300 for memory
+    num_workers: 8                      # Reduced from 16 for memory
+    learning_rate: 1e-3
+    num_epochs: 5
+    use_mixed_precision: true
+    pin_memory: true
+    persistent_workers: true
+    prefetch_factor: 2
+    fused_optimizer: true
+  
+    # inference_batch_size: 2048
+  contrastive_loss:
+    temperature: 0.1
+    class_weighting:
+      enabled: true                    # Enable/disable class weighting
+      method: "imbalanced"             # "dict" or "imbalanced"
+      # false_positive_weight: 25000    # 1000x penalty for false positives (malicious → benign)
+      false_positive_weight: 1    # 1000x penalty for false positives (malicious → benign)
+      false_negative_weight: 1       # 1x penalty for false negatives (benign → malicious)
+  
+  # Contrastive learning + classifier head configuration (for training_method: "contrastive_classifier")
+  contrastive_stage:
+    num_epochs: 5                       # Number of epochs for contrastive learning stage
+    learning_rate: 1e-4                 # Learning rate for contrastive stage (typically lower)
+    batch_size: 64                      # Batch size for contrastive stage
+    projection_dim: 128                 # Dimension of contrastive embeddings
+    temperature: 0.1                    # Temperature parameter for contrastive loss
+    class_weighting:
+      enabled: true                     # Enable class weighting in contrastive loss
+      fp_weight: 1.0                    # Weight for false positives (benign samples)
+      fn_weight: 1.0                    # Weight for false negatives (malicious samples)
+  
+  # Classification stage configuration (for training_method: "contrastive_classifier")
+  classification_stage:
+    num_epochs: 5                       # Number of epochs for classifier training stage
+    learning_rate: 1e-3                 # Learning rate for classification stage
+
+# GNN configuration for multimodal learning
+gnn:
+  hidden_dim: 128                      # Reduced from default 128 for memory
+  num_layers: 2                       # Reduced from default 3 for memory  
+  dropout: 0.1
+
+# Fusion configuration for multimodal learning
+fusion:
+  hidden_dim: 128                     # Reduced from default 256 for memory
+  dropout: 0.1
+  type: concat # "concat" or "bilinear"
+  num_layers: 1                       # Number of fusion layers (1 or 2)
+
+# File contents configuration (for content NLP)
+file_contents:
+  model_name: 'answerdotai/ModernBERT-base'
+  projection_dim: 32
+  max_length: 256  # Sequence size for content NLP

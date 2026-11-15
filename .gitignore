@@ -1,0 +1,6 @@
+data/benign/contents.benign.tar.gz
+*.pyc
+*.idea
+.idea/
+*.pdf
+
