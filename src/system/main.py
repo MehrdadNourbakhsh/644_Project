@@ -128,8 +128,11 @@ def main():
     if args.evals:
         print("Running ML evals from config...")
         update_proc_title("MMFE training")
-        
-        cclient = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        try:
+            cclient = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        except Exception:
+            cclient = None
+
 
         def _materialize_indices(idx_source):
             if isinstance(idx_source, torch.Tensor):

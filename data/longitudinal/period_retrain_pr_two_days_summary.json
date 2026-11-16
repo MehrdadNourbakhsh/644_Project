@@ -1,0 +1,244 @@
+{
+  "evals": [
+    {
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p1_to_p2",
+      "selected_days": [
+        {
+          "date": "2025-12-08",
+          "vt_labeled_repos": 569,
+          "vt_positive_repos": 331
+        },
+        {
+          "date": "2025-12-07",
+          "vt_labeled_repos": 569,
+          "vt_positive_repos": 331
+        }
+      ],
+      "target_period": "p2",
+      "train_key": "p1",
+      "train_periods": [
+        "p1"
+      ],
+      "unique_tag": "period-retrain-run-vtgt20260520T223900Z-p2"
+    },
+    {
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p12_to_p3",
+      "selected_days": [
+        {
+          "date": "2026-01-22",
+          "vt_labeled_repos": 500,
+          "vt_positive_repos": 313
+        },
+        {
+          "date": "2026-01-21",
+          "vt_labeled_repos": 500,
+          "vt_positive_repos": 313
+        }
+      ],
+      "target_period": "p3",
+      "train_key": "p12",
+      "train_periods": [
+        "p1",
+        "p2"
+      ],
+      "unique_tag": "period-retrain-run-vtgt20260520T223900Z-p3"
+    },
+    {
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p123_to_p4",
+      "selected_days": [
+        {
+          "date": "2026-02-28",
+          "vt_labeled_repos": 597,
+          "vt_positive_repos": 379
+        },
+        {
+          "date": "2026-02-21",
+          "vt_labeled_repos": 597,
+          "vt_positive_repos": 379
+        }
+      ],
+      "target_period": "p4",
+      "train_key": "p123",
+      "train_periods": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "unique_tag": "period-retrain-run-vtgt20260520T223900Z-p4"
+    }
+  ],
+  "generated_at_utc": "2026-05-21T19:16:52.500355+00:00",
+  "metrics": [
+    {
+      "eval_date": "2025-12-07",
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p1_to_p2",
+      "false_negative_repos": 27,
+      "false_positive_repos": 40,
+      "model_positive_repos": 420,
+      "n_vt_labeled_overlap": 500,
+      "precision": 0.9047619048,
+      "prediction_path": "/data/tillson/github_malicious/github-scripts/system/output/full_eval_2025-12-07_CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p1_to_p2_predictions.parquet",
+      "recall": 0.9336609337,
+      "target_period": "p2",
+      "train_periods": "p1",
+      "true_positive_repos": 380,
+      "vt_positive_repos": 407
+    },
+    {
+      "eval_date": "2025-12-08",
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p1_to_p2",
+      "false_negative_repos": 33,
+      "false_positive_repos": 53,
+      "model_positive_repos": 451,
+      "n_vt_labeled_overlap": 669,
+      "precision": 0.8824833703,
+      "prediction_path": "/data/tillson/github_malicious/github-scripts/system/output/full_eval_2025-12-08_CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p1_to_p2_predictions.parquet",
+      "recall": 0.9234338747,
+      "target_period": "p2",
+      "train_periods": "p1",
+      "true_positive_repos": 398,
+      "vt_positive_repos": 431
+    },
+    {
+      "eval_date": "2026-01-21",
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p12_to_p3",
+      "false_negative_repos": 33,
+      "false_positive_repos": 7,
+      "model_positive_repos": 275,
+      "n_vt_labeled_overlap": 384,
+      "precision": 0.9745454545,
+      "prediction_path": "/data/tillson/github_malicious/github-scripts/system/output/full_eval_2026-01-21_CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p12_to_p3_predictions.parquet",
+      "recall": 0.8903654485,
+      "target_period": "p3",
+      "train_periods": "p1+p2",
+      "true_positive_repos": 268,
+      "vt_positive_repos": 301
+    },
+    {
+      "eval_date": "2026-01-22",
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p12_to_p3",
+      "false_negative_repos": 36,
+      "false_positive_repos": 17,
+      "model_positive_repos": 294,
+      "n_vt_labeled_overlap": 500,
+      "precision": 0.9421768707,
+      "prediction_path": "/data/tillson/github_malicious/github-scripts/system/output/full_eval_2026-01-22_CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p12_to_p3_predictions.parquet",
+      "recall": 0.8849840256,
+      "target_period": "p3",
+      "train_periods": "p1+p2",
+      "true_positive_repos": 277,
+      "vt_positive_repos": 313
+    },
+    {
+      "eval_date": "2026-02-21",
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p123_to_p4",
+      "false_negative_repos": 85,
+      "false_positive_repos": 4,
+      "model_positive_repos": 219,
+      "n_vt_labeled_overlap": 356,
+      "precision": 0.9817351598,
+      "prediction_path": "/data/tillson/github_malicious/github-scripts/system/output/full_eval_2026-02-21_CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p123_to_p4_predictions.parquet",
+      "recall": 0.7166666667,
+      "target_period": "p4",
+      "train_periods": "p1+p2+p3",
+      "true_positive_repos": 215,
+      "vt_positive_repos": 300
+    },
+    {
+      "eval_date": "2026-02-28",
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p123_to_p4",
+      "false_negative_repos": 112,
+      "false_positive_repos": 14,
+      "model_positive_repos": 281,
+      "n_vt_labeled_overlap": 597,
+      "precision": 0.9501779359,
+      "prediction_path": "/data/tillson/github_malicious/github-scripts/system/output/full_eval_2026-02-28_CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtgt20260520T223900Z-p123_to_p4_predictions.parquet",
+      "recall": 0.7044854881,
+      "target_period": "p4",
+      "train_periods": "p1+p2+p3",
+      "true_positive_repos": 267,
+      "vt_positive_repos": 379
+    }
+  ],
+  "metrics_csv": "github-scripts/longitudinal/data/period_retrain_pr_two_days_metrics.csv",
+  "period_counts": {
+    "p1": {
+      "first_seen_max": "2025-10-24T20:28:03+00:00",
+      "first_seen_min": "2025-09-10T01:29:49+00:00",
+      "vt_benign_repos": 789,
+      "vt_labeled_repos": 848,
+      "vt_positive_repos": 59
+    },
+    "p2": {
+      "first_seen_max": "2025-12-08T23:50:20+00:00",
+      "first_seen_min": "2025-10-25T00:09:56+00:00",
+      "vt_benign_repos": 238,
+      "vt_labeled_repos": 569,
+      "vt_positive_repos": 331
+    },
+    "p3": {
+      "first_seen_max": "2026-01-22T22:44:45+00:00",
+      "first_seen_min": "2025-12-09T13:07:17+00:00",
+      "vt_benign_repos": 187,
+      "vt_labeled_repos": 500,
+      "vt_positive_repos": 313
+    },
+    "p4": {
+      "first_seen_max": "2026-02-28T23:53:08+00:00",
+      "first_seen_min": "2026-01-23T10:54:02+00:00",
+      "vt_benign_repos": 218,
+      "vt_labeled_repos": 597,
+      "vt_positive_repos": 379
+    }
+  },
+  "plot": "github-scripts/longitudinal/period_retrain_pr_two_days.png",
+  "run_id": "vtgt20260520T223900Z",
+  "threshold": 5,
+  "train_sets": {
+    "p1": {
+      "benign_dataset": "periodtrain_vtgt20260520T223900Z_p1_benign",
+      "benign_report": "/data/tillson/github_malicious/github-scripts/system/output/retraining/period_datasets/periodtrain_vtgt20260520T223900Z_p1_benign.txt",
+      "benign_repos": 789,
+      "label": "p1_to_p2",
+      "malicious_dataset": "periodtrain_vtgt20260520T223900Z_p1_malicious",
+      "malicious_report": "/data/tillson/github_malicious/github-scripts/system/output/retraining/period_datasets/periodtrain_vtgt20260520T223900Z_p1_malicious.txt",
+      "malicious_repos": 59,
+      "target_period": "p2",
+      "total_repos": 848,
+      "train_periods": [
+        "p1"
+      ]
+    },
+    "p12": {
+      "benign_dataset": "periodtrain_vtgt20260520T223900Z_p12_benign",
+      "benign_report": "/data/tillson/github_malicious/github-scripts/system/output/retraining/period_datasets/periodtrain_vtgt20260520T223900Z_p12_benign.txt",
+      "benign_repos": 1027,
+      "label": "p12_to_p3",
+      "malicious_dataset": "periodtrain_vtgt20260520T223900Z_p12_malicious",
+      "malicious_report": "/data/tillson/github_malicious/github-scripts/system/output/retraining/period_datasets/periodtrain_vtgt20260520T223900Z_p12_malicious.txt",
+      "malicious_repos": 390,
+      "target_period": "p3",
+      "total_repos": 1417,
+      "train_periods": [
+        "p1",
+        "p2"
+      ]
+    },
+    "p123": {
+      "benign_dataset": "periodtrain_vtgt20260520T223900Z_p123_benign",
+      "benign_report": "/data/tillson/github_malicious/github-scripts/system/output/retraining/period_datasets/periodtrain_vtgt20260520T223900Z_p123_benign.txt",
+      "benign_repos": 1214,
+      "label": "p123_to_p4",
+      "malicious_dataset": "periodtrain_vtgt20260520T223900Z_p123_malicious",
+      "malicious_report": "/data/tillson/github_malicious/github-scripts/system/output/retraining/period_datasets/periodtrain_vtgt20260520T223900Z_p123_malicious.txt",
+      "malicious_repos": 703,
+      "target_period": "p4",
+      "total_repos": 1917,
+      "train_periods": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    }
+  }
+}

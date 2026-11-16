@@ -3,12 +3,16 @@ datasets:
   - id: benign
     name: "benign"
     notes: "Dataset of benign repos"
-    report_path: "../../data/benign/ground_truth.txt"
+    report_path: "./output/labels/benign.txt"
+
+  - id: benign_small
+    name: "benign_small"
+    report_path: "./output/labels/benign_small.txt"
 
   - id: phishing
     name: "phishing"
     notes: "Dataset of phishing scams"
-    report_path: "../../data/phishing/ground_truth.txt"
+    report_path: "./output/labels/phishing.txt"
 
   - id: stargazer
     name: "stargazer"
@@ -127,7 +131,7 @@ evals:
   use_multimodal: true
   event_data: "2020_apr2025"
   num_epochs: 5
-  tags: ["phishing"]
+  tags: ["phishing", "content"]
   random_seed: 42
 
 - name: "Phishing-All"
@@ -140,6 +144,17 @@ evals:
   event_data: "2020_apr2025"
   num_epochs: 5
   tags: ["phishing"]
+  random_seed: 42
+
+- name: "Smoke-Phishing-Content"
+  malicious: phishing
+  benign: benign_small
+  class_obj: "repo"
+  nlp: "multimodal"
+  multimodal: { nlp: false, graph: false, statistical: false, content: true }
+  use_multimodal: true
+  event_data: "2020_apr2025"
+  tags: ["smoke"]
   random_seed: 42
 
 

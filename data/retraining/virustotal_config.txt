@@ -1,0 +1,13 @@
+# VirusTotal Scanner Configuration
+# No API key required! The proxy handles authentication automatically.
+
+# The scanner uses the proxy at https://crete.astrolavos.gatech.edu
+# which passes through the API key authentication.
+
+# Usage examples:
+# python virustotal_scanner.py
+# python virustotal_scanner.py --downloads-dir /path/to/downloads
+# python virustotal_scanner.py --proxy https://your.proxy.com
+
+# Test the proxy connection:
+# python test_vt_proxy.py

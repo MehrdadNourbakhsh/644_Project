@@ -4,3 +4,10 @@ data/benign/contents.benign.tar.gz
 .idea/
 *.pdf
 
+
+src/system/output/
+__pycache__/
+*.log
+.venv/
+venv/
+.DS_Store
