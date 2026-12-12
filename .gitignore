@@ -4,3 +4,32 @@ data/benign/contents.benign.tar.gz
 .idea/
 *.pdf
 
+
+src/system/output/
+__pycache__/
+*.log
+.venv/
+venv/
+.DS_Store
+
+# Generated experiment outputs
+src/system/output*/
+**/transformer_model_cache/
+**/training_metrics/
+**/matched_baseline_results/
+**/wandb/
+
+# Generated model files
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
