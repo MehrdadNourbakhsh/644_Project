@@ -108,7 +108,7 @@ def main() -> None:
     evals = _evals_by_name(config)
     jobs = _needed_jobs(plot_mod, plan, buckets)
     OVERLAY_ROOT.mkdir(parents=True, exist_ok=True)
-    cclient = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+    cclient = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
 
     written = []
     for job in jobs:

@@ -1,261 +1,1095 @@
-# Dataset configuration
 datasets:
-  - id: benign
-    name: "benign"
-    notes: "Dataset of benign repos"
-    report_path: "../../data/benign/ground_truth.txt"
-
-  - id: phishing
-    name: "phishing"
-    notes: "Dataset of phishing scams"
-    report_path: "../../data/phishing/ground_truth.txt"
-
-  - id: stargazer
-    name: "stargazer"
-    notes: "Dataset of stargazer repos"
-    report_path: "../../data/stargazer/ground_truth.txt"
-
-  - id: custom_highactivity_phish_retrain_unknown_fp_085_malicious
-    name: "custom_highactivity_phish_retrain_unknown_fp_085_malicious"
-    notes: "Retraining malicious cohort built from unknown high-confidence false positives"
-    report_path: "./output/retraining/datasets/custom_highactivity_phish_retrain_unknown_fp_085_malicious.txt"
-
-  - id: custom_highactivity_phish_retrain_unknown_fp_085_benign
-    name: "custom_highactivity_phish_retrain_unknown_fp_085_benign"
-    notes: "Retraining benign cohort paired with unknown high-confidence false positives"
-    report_path: "./output/retraining/datasets/custom_highactivity_phish_retrain_unknown_fp_085_benign.txt"
-
-
+- id: benign
+  name: benign
+  notes: Dataset of benign repos
+  report_path: ./output/labels/benign.txt
+- id: benign_small
+  name: benign_small
+  report_path: ./output/labels/benign_small.txt
+- id: benign_20k
+  name: benign_20k
+  notes: 20K benign repositories
+  report_path: ./output/labels/benign_20k.txt
+- id: phishing
+  name: phishing
+  notes: Dataset of phishing scams
+  report_path: ./output/labels/phishing.txt
+- id: stargazer
+  name: stargazer
+  notes: Dataset of stargazer repos
+  report_path: ../../data/stargazer/ground_truth.txt
+- id: custom_highactivity_phish_retrain_unknown_fp_085_malicious
+  name: custom_highactivity_phish_retrain_unknown_fp_085_malicious
+  notes: Retraining malicious cohort built from unknown high-confidence false positives
+  report_path: ./output/retraining/datasets/custom_highactivity_phish_retrain_unknown_fp_085_malicious.txt
+- id: custom_highactivity_phish_retrain_unknown_fp_085_benign
+  name: custom_highactivity_phish_retrain_unknown_fp_085_benign
+  notes: Retraining benign cohort paired with unknown high-confidence false positives
+  report_path: ./output/retraining/datasets/custom_highactivity_phish_retrain_unknown_fp_085_benign.txt
 evals:
-############################
-# STARGAZER
-############################
-- name: "Stargazer-Repo"
+- name: Stargazer-Repo
   malicious: stargazer
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: true, graph: false, statistical: false, content: false }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: true
+    graph: false
+    statistical: false
+    content: false
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["stargazer"]
+  tags:
+  - stargazer
   random_seed: 42
-
-- name: "Stargazer-Graph"
+- name: Stargazer-Graph
   malicious: stargazer
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: false, graph: true, statistical: false, content: false }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["stargazer"]
+  tags:
+  - stargazer
   random_seed: 42
-
-- name: "Stargazer-Stat"
+- name: Stargazer-Stat
   malicious: stargazer
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: false, graph: false, statistical: true, content: false }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["stargazer"]
+  tags:
+  - stargazer
   random_seed: 42
-
-- name: "Stargazer-All"
+- name: Stargazer-All
   malicious: stargazer
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: true, graph: true, statistical: true, content: false }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: true
+    graph: true
+    statistical: true
+    content: false
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["stargazer"]
+  tags:
+  - stargazer
   random_seed: 42
-
-
-############################
-# PHISHING 
-############################
-- name: "Phishing-Repo"
+- name: Phishing-Repo
   malicious: phishing
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: true, graph: false, statistical: false, content: true }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: true
+    graph: false
+    statistical: false
+    content: true
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["phishing"]
+  tags:
+  - phishing
   random_seed: 42
-
-- name: "Phishing-Graph"
+- name: Phishing-Graph
   malicious: phishing
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: false, graph: true, statistical: false, content: true }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["phishing"]
+  tags:
+  - phishing
   random_seed: 42
-
-- name: "Phishing-Stat"
+- name: Phishing-Stat
   malicious: phishing
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: false, graph: false, statistical: true, content: true }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["phishing"]
+  tags:
+  - phishing
   random_seed: 42
-
-- name: "Phishing-Content"
+- name: Phishing-Content
   malicious: phishing
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: false, graph: false, statistical: false, content: true }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["phishing"]
+  tags:
+  - phishing
+  - content
   random_seed: 42
-
-- name: "Phishing-All"
+- name: Phishing-All
   malicious: phishing
   benign: benign
-  class_obj: "repo"
-  nlp: "multimodal"
-  multimodal: { nlp: true, graph: true, statistical: true, content: true }
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: true
+    graph: true
+    statistical: true
+    content: true
   use_multimodal: true
-  event_data: "2020_apr2025"
+  event_data: 2020_apr2025
   num_epochs: 5
-  tags: ["phishing"]
+  tags:
+  - phishing
   random_seed: 42
-
-
+- name: Smoke-Phishing-Content
+  malicious: phishing
+  benign: benign_small
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: 2020_apr2025
+  tags:
+  - smoke
+  random_seed: 42
+- name: Smoke-Phishing-Content-20K
+  malicious: phishing
+  benign: benign_20k
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: 2020_apr2025
+  tags:
+  - 20k
+  random_seed: 42
+- name: Baseline-Content
+  malicious: baseline_phishing
+  benign: baseline_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - baseline
+  - baseline-content
+  random_seed: 42
+- name: Baseline-Temporal
+  malicious: baseline_phishing
+  benign: baseline_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - baseline
+  - baseline-temporal
+  random_seed: 42
+- name: Baseline-Graph
+  malicious: baseline_phishing
+  benign: baseline_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - baseline
+  - baseline-graph
+  random_seed: 42
+- name: Baseline-All
+  malicious: baseline_phishing
+  benign: baseline_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - baseline
+  - baseline-all
+  random_seed: 42
+- name: Imbalanced-C-Fold1
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-c
+  - imbalanced-fold1
+  - imbalanced-c-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-C-Fold2
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-c
+  - imbalanced-fold2
+  - imbalanced-c-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-C-Fold3
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-c
+  - imbalanced-fold3
+  - imbalanced-c-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-C-Fold4
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-c
+  - imbalanced-fold4
+  - imbalanced-c-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-C-Fold5
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-c
+  - imbalanced-fold5
+  - imbalanced-c-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-T-Fold1
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-t
+  - imbalanced-fold1
+  - imbalanced-t-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-T-Fold2
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-t
+  - imbalanced-fold2
+  - imbalanced-t-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-T-Fold3
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-t
+  - imbalanced-fold3
+  - imbalanced-t-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-T-Fold4
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-t
+  - imbalanced-fold4
+  - imbalanced-t-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-T-Fold5
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-t
+  - imbalanced-fold5
+  - imbalanced-t-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-G-Fold1
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-g
+  - imbalanced-fold1
+  - imbalanced-g-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-G-Fold2
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-g
+  - imbalanced-fold2
+  - imbalanced-g-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-G-Fold3
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-g
+  - imbalanced-fold3
+  - imbalanced-g-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-G-Fold4
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-g
+  - imbalanced-fold4
+  - imbalanced-g-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-G-Fold5
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-g
+  - imbalanced-fold5
+  - imbalanced-g-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CT-Fold1
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ct
+  - imbalanced-fold1
+  - imbalanced-ct-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CT-Fold2
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ct
+  - imbalanced-fold2
+  - imbalanced-ct-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CT-Fold3
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ct
+  - imbalanced-fold3
+  - imbalanced-ct-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CT-Fold4
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ct
+  - imbalanced-fold4
+  - imbalanced-ct-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CT-Fold5
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ct
+  - imbalanced-fold5
+  - imbalanced-ct-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CG-Fold1
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-cg
+  - imbalanced-fold1
+  - imbalanced-cg-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CG-Fold2
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-cg
+  - imbalanced-fold2
+  - imbalanced-cg-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CG-Fold3
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-cg
+  - imbalanced-fold3
+  - imbalanced-cg-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CG-Fold4
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-cg
+  - imbalanced-fold4
+  - imbalanced-cg-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CG-Fold5
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-cg
+  - imbalanced-fold5
+  - imbalanced-cg-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-TG-Fold1
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-tg
+  - imbalanced-fold1
+  - imbalanced-tg-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-TG-Fold2
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-tg
+  - imbalanced-fold2
+  - imbalanced-tg-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-TG-Fold3
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-tg
+  - imbalanced-fold3
+  - imbalanced-tg-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-TG-Fold4
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-tg
+  - imbalanced-fold4
+  - imbalanced-tg-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-TG-Fold5
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-tg
+  - imbalanced-fold5
+  - imbalanced-tg-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CTG-Fold1
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ctg
+  - imbalanced-fold1
+  - imbalanced-ctg-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CTG-Fold2
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ctg
+  - imbalanced-fold2
+  - imbalanced-ctg-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CTG-Fold3
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ctg
+  - imbalanced-fold3
+  - imbalanced-ctg-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CTG-Fold4
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ctg
+  - imbalanced-fold4
+  - imbalanced-ctg-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
+- name: Imbalanced-CTG-Fold5
+  malicious: imbalanced_phishing
+  benign: imbalanced_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - imbalanced-baseline
+  - imbalanced-ctg
+  - imbalanced-fold5
+  - imbalanced-ctg-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: /Users/azk1/Documents/644_Project-multimodal-run/imbalanced_data/cv_train_val_test_assignments.csv
 variants:
-
-
-
-# Base configuration
+- {}
 default_date: '2025-03-03'
-output_dir: './output'
-
-# Tail configuration
+output_dir: /Users/azk1/Documents/644_Project-multimodal-run/src/system/output_imbalanced
 free_tail: 120000
 premium_tail: 360000
-
-# Ground truth configuration
 ground_truth:
   n_benign_samples: 10000
   benign_sources:
-    - random
-    - long_tail
-    - sourcefinder
-
-# Optional retraining dataset profile for eval overrides.
-retraining_dataset_profile: "none"
+  - random
+  - long_tail
+  - sourcefinder
+retraining_dataset_profile: none
 retraining_dataset_profiles:
   unknown_fp_085:
-    source_jsonl: "./output/retraining/scam.jsonl"
+    source_jsonl: ./output/retraining/scam.jsonl
     unknown_filter:
-      set: "unknown"
+      set: unknown
       predicted_label: 0
       min_prediction_prob_1_exclusive: 0.85
     eval_overrides:
       CustomGitHubPhishingHA-ContentRepoStat-retrain:
         malicious: custom_highactivity_phish_retrain_unknown_fp_085_malicious
         benign: custom_highactivity_phish_retrain_unknown_fp_085_benign
-
-# VirusTotal configuration
 virustotal:
   max_wait: 60
   poll_interval: 0.1
   max_workers: 8
-
-# Model configuration
 model:
   random_state: 42
   test_size: 0.2
   n_estimators: 100
   max_depth: 10
-
-# Transformer configuration 
 transformer:
-  model_name: 'answerdotai/ModernBERT-base'
-  training_method: "classification"  # Options: "classification", "contrastive_classifier"
+  model_name: answerdotai/ModernBERT-base
+  training_method: classification
   num_classes: 2
   dropout_rate: 0
   max_length: 85
   embedding_dim: 768
   projection_dim: 32
   freeze_bert: true
-  inference_batch_size: 128
+  inference_batch_size: 2
   training:
     use_pretrained: false
     regularizer: l2
-    batch_size: 364                      # Reduced from 300 for memory
-    num_workers: 8                      # Reduced from 16 for memory
+    batch_size: 2
+    num_workers: 0
     learning_rate: 1e-3
     num_epochs: 5
-    use_mixed_precision: true
-    pin_memory: true
-    persistent_workers: true
+    use_mixed_precision: false
+    pin_memory: false
+    persistent_workers: false
     prefetch_factor: 2
-    fused_optimizer: true
-  
-    # inference_batch_size: 2048
+    fused_optimizer: false
   contrastive_loss:
     temperature: 0.1
     class_weighting:
-      enabled: true                    # Enable/disable class weighting
-      method: "imbalanced"             # "dict" or "imbalanced"
-      # false_positive_weight: 25000    # 1000x penalty for false positives (malicious → benign)
-      false_positive_weight: 1    # 1000x penalty for false positives (malicious → benign)
-      false_negative_weight: 1       # 1x penalty for false negatives (benign → malicious)
-  
-  # Contrastive learning + classifier head configuration (for training_method: "contrastive_classifier")
+      enabled: true
+      method: imbalanced
+      false_positive_weight: 1
+      false_negative_weight: 1
   contrastive_stage:
-    num_epochs: 5                       # Number of epochs for contrastive learning stage
-    learning_rate: 1e-4                 # Learning rate for contrastive stage (typically lower)
-    batch_size: 64                      # Batch size for contrastive stage
-    projection_dim: 128                 # Dimension of contrastive embeddings
-    temperature: 0.1                    # Temperature parameter for contrastive loss
+    num_epochs: 5
+    learning_rate: 1e-4
+    batch_size: 64
+    projection_dim: 128
+    temperature: 0.1
     class_weighting:
-      enabled: true                     # Enable class weighting in contrastive loss
-      fp_weight: 1.0                    # Weight for false positives (benign samples)
-      fn_weight: 1.0                    # Weight for false negatives (malicious samples)
-  
-  # Classification stage configuration (for training_method: "contrastive_classifier")
+      enabled: true
+      fp_weight: 1.0
+      fn_weight: 1.0
   classification_stage:
-    num_epochs: 5                       # Number of epochs for classifier training stage
-    learning_rate: 1e-3                 # Learning rate for classification stage
-
-# GNN configuration for multimodal learning
+    num_epochs: 5
+    learning_rate: 1e-3
 gnn:
-  hidden_dim: 128                      # Reduced from default 128 for memory
-  num_layers: 2                       # Reduced from default 3 for memory  
+  hidden_dim: 128
+  num_layers: 2
   dropout: 0.1
-
-# Fusion configuration for multimodal learning
 fusion:
-  hidden_dim: 128                     # Reduced from default 256 for memory
+  hidden_dim: 128
   dropout: 0.1
-  type: concat # "concat" or "bilinear"
-  num_layers: 1                       # Number of fusion layers (1 or 2)
-
-# File contents configuration (for content NLP)
+  type: concat
+  num_layers: 1
 file_contents:
-  model_name: 'answerdotai/ModernBERT-base'
+  model_name: answerdotai/ModernBERT-base
   projection_dim: 32
-  max_length: 256  # Sequence size for content NLP
+  max_length: 256
