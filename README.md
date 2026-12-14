@@ -43,6 +43,21 @@ and held-out evaluation have been tested successfully.
 Original research results, trained checkpoints and generated
 experiment outputs are not included in this submission.
 
+## Full Research Datasets
+
+The final datasets used in the reported experiments,
+including the baseline and modified datasets, are
+available through restricted Google Drive access:
+
+[Final Research Datasets](INSERT_GOOGLE_DRIVE_LINK)
+
+Access must be requested and is subject to the
+original data-use restrictions.
+
+The synthetic sample datasets included in this
+repository can be used to test the implementation
+without accessing the full research datasets.
+
 ## Original Framework
 
 This project builds upon OctoWatch. The original framework
