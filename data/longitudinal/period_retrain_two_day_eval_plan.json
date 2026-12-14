@@ -1,0 +1,70 @@
+{
+  "run_id": "vtaug20260522T120000Z",
+  "generated_at_utc": "2026-05-23T03:41:58.036332+00:00",
+  "target_periods": [
+    "p2",
+    "p3"
+  ],
+  "feat_phase": "fill7",
+  "evals": [
+    {
+      "target_period": "p2",
+      "train_periods": [
+        "p1"
+      ],
+      "train_key": "p1",
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtaug20260522T120000Z-p1_to_p2",
+      "unique_tag": "period-retrain-run-vtaug20260522T120000Z-p2",
+      "selected_days": [
+        {
+          "date": "2025-11-01",
+          "phase": "fill7",
+          "vt_labeled_repos": null,
+          "vt_positive_repos": null
+        },
+        {
+          "date": "2025-11-15",
+          "phase": "fill7",
+          "vt_labeled_repos": null,
+          "vt_positive_repos": null
+        },
+        {
+          "date": "2025-11-29",
+          "phase": "fill7",
+          "vt_labeled_repos": null,
+          "vt_positive_repos": null
+        }
+      ]
+    },
+    {
+      "target_period": "p3",
+      "train_periods": [
+        "p1",
+        "p2"
+      ],
+      "train_key": "p12",
+      "eval_name": "CustomGitHubPhishingHA-ContentRepoStat-periodtrain-vtaug20260522T120000Z-p12_to_p3",
+      "unique_tag": "period-retrain-run-vtaug20260522T120000Z-p3",
+      "selected_days": [
+        {
+          "date": "2025-12-16",
+          "phase": "fill7",
+          "vt_labeled_repos": null,
+          "vt_positive_repos": null
+        },
+        {
+          "date": "2025-12-30",
+          "phase": "fill7",
+          "vt_labeled_repos": null,
+          "vt_positive_repos": null
+        },
+        {
+          "date": "2026-01-13",
+          "phase": "fill7",
+          "vt_labeled_repos": null,
+          "vt_positive_repos": null
+        }
+      ]
+    }
+  ]
+}

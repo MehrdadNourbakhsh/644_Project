@@ -1,0 +1,26 @@
+{
+  "archive_policy": "The public data release contains only files under data/** paths.",
+  "benign_payload_policy": "Benign full repository contents are replaced by README-only files under data/benign/readme_contents to avoid the >100 MB full-content archive.",
+  "benign_readme_files": 70891,
+  "compression": "tar.zst",
+  "contains_contents_benign_tar_gz": false,
+  "layout_policy": "All longitudinal data formerly under src/longitudinal/data is relocated to data/longitudinal; system retraining outputs formerly under src/system/output/retraining are relocated to data/system_retraining_output.",
+  "log_policy": "No .log files and no archive paths containing a log/logs component or substring. Public retraining text reports are included under data/retraining/reports/.",
+  "longitudinal_files_moved_under_data": 18,
+  "longitudinal_periods": [
+    "p2",
+    "p3"
+  ],
+  "longitudinal_policy": "sampled 7-day longitudinal subset for periods P2 and P3",
+  "placeholder_data_policy": "No placeholder files advertising unavailable/request-only data are included.",
+  "project_workfile_policy": "logs, plots, backups, notebooks, scratch parquet pools, expanded ZIP payloads, and full repo archives excluded; public retraining text reports are included",
+  "regular_files_moved_under_data": 20,
+  "removed_placeholder_paths": [
+    "data/shai_hulud/ground_truth.txt",
+    "data/shai_hulud/new_findings.txt"
+  ],
+  "repo_payload_policy": "repo payloads are README.md-only root readmes; no full repository ZIP/tar contents and no expanded non-README files.",
+  "repo_readme_files": 1513,
+  "skipped_non_data_files": 0,
+  "system_retraining_output_files_moved_under_data": 12
+}

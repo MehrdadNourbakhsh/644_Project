@@ -11,6 +11,8 @@ __pycache__/
 .venv/
 venv/
 .DS_Store
+src/analysis_644/output/
+src/attacks_644/output/
 
 # Generated experiment outputs
 src/system/output*/

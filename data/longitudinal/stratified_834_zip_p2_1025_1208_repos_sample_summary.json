@@ -1,0 +1,30 @@
+{
+  "total_written": 834,
+  "target_total": 834,
+  "seed": 42,
+  "require_readme": false,
+  "require_create_event": true,
+  "require_zip_evidence": true,
+  "eligible_after_filters": 3833,
+  "readme_zip_repos_in_pool": 2034,
+  "release_zip_repos_in_pool": 1851,
+  "zip_union_in_pool": 3833,
+  "sampled_readme_zip_repos": 445,
+  "sampled_release_zip_repos": 397,
+  "sampled_both": 8,
+  "sampled_readme_only": 437,
+  "sampled_release_only": 389,
+  "per_decile_sampled": {
+    "0": 84,
+    "1": 83,
+    "2": 83,
+    "3": 83,
+    "4": 84,
+    "5": 84,
+    "6": 84,
+    "7": 83,
+    "8": 83,
+    "9": 83
+  },
+  "output": "/data/tillson/github_malicious/github-scripts/longitudinal/data/stratified_834_zip_p2_1025_1208_repos.parquet"
+}
