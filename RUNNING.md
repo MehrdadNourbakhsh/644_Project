@@ -1,118 +1,235 @@
-# Running OctoWatch: README-only model on the Phishing dataset
+# Running the Experiments
 
-This guide runs the OctoWatch content model (README text only) on the released Phishing dataset. It does not use ClickHouse, the graph modality, or the statistical features.
+## 1. Environment Setup
 
-## What was changed in the release
+The local sample experiments were tested using Python 3.10.0
+on macOS.
 
-| File | Change |
-|---|---|
-| `src/requirements-text.txt` | New. Minimal dependency list with versions matching the authors' `requirements.txt`. |
-| `src/system/prep.py` | New. Builds the label files and the cached datasets the code expects, from the released data. |
-| `src/system/main.py` | The ClickHouse connection in `--evals` mode is wrapped in `try/except`, so the code continues with `cclient = None` when no server is available. |
-| `src/system/config.yml` | `benign` and `phishing` report paths point to `./output/labels/`. Added the `benign_small` dataset. `Phishing-Content` has the extra tag `content`. Added the `Smoke-Phishing-Content` eval (tag `smoke`). |
+Create a virtual environment from the repository root:
 
+    python3.10 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install --upgrade pip
+    pip install -r requirements_multimodal.txt
 
-## Data used
+PyTorch and PyTorch Geometric installation may require
+platform-specific adjustments.
 
-| Dataset | Source | Repos | With README |
-|---|---|---|---|
-| phishing | `data/phishing/ground_truth.txt`, `data/phishing/contents.phishing.tar.gz` | 1,850 | 1,850 |
-| benign | `data/benign/ground_truth.txt`, `data/benign/readme_contents.tar.zst` | 100,000 | 70,891 |
-| benign_small | random sample of 5,000 benign repos (seed 42), used only for the smoke test | 5,000 | 3,533 |
+The experiments use answerdotai/ModernBERT-base.
+Internet access is required for the initial model download
+unless the model is already cached.
 
-Repos that appear in both the phishing and benign lists (23 in the full set, 1 in the sample) are removed from benign automatically by `main.py`. Repos without a README get an empty string as input.
+## 2. Sample Dataset
 
-## Step 1: Clone the repository on the server
+Two synthetic datasets are provided under sample_data/:
 
-```bash
-git clone https://github.com/MehrdadNourbakhsh/644_Project.git
-```
+- OctoWatch_Sample_Owner_Included
+- OctoWatch_Sample_Owner_Removed
 
-The released data is in `data/`, next to `src/`. `prep.py` reads it as `../../data` relative to `src/system`.
+Each contains 70 fictional repositories, including 50 benign
+and 20 malicious-class examples, with content, temporal
+features, graph relationships and five-fold split assignments.
 
-## Step 2: Create the environment
+The sample datasets contain no actual malicious payloads.
+They are intended to demonstrate code execution rather than
+reproduce the experimental results reported in the paper.
 
-```bash
-cd 644_Project/src
-python3.11 -m venv ~/octo
-source ~/octo/bin/activate
-pip install --upgrade pip
-pip install -r requirements-text.txt
-python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
-```
+The sample datasets can also be generated using:
 
-The last command must print `2.5.1+cu121 True`.
+    python sample_data/generate_sample.py
 
-## Step 3: Download the model
+## 3. Prepare Sample Caches
 
-```bash
-python -c "from transformers import AutoModel, AutoTokenizer; AutoModel.from_pretrained('answerdotai/ModernBERT-base'); AutoTokenizer.from_pretrained('answerdotai/ModernBERT-base')"
-```
+From the repository root:
 
-If the compute nodes have no internet access, run this on a login node and set the following before running the code:
+    python matched_baseline_scripts/prepare_sample_caches.py
 
-```bash
-export HF_HUB_OFFLINE=1
-```
+This prepares the content, temporal, graph and fixed-split
+caches required for training and inference.
 
-## Step 4: Build the cached datasets
+A running ClickHouse database is not required for the
+prepared sample experiments.
 
-All remaining commands run from `src/system`. Every path in the code is relative to this folder.
+## 4. Train and Evaluate Sample Models
 
-```bash
-cd system
-python prep.py
-```
+Navigate to the system directory:
 
-Expected output:
+    cd src/system
 
-```
-phishing: 1850 repos, 1850 READMEs
-benign: 100000 repos, 70891 READMEs
-benign_small: 5000 repos, 3533 READMEs
-```
+Disable external experiment logging:
 
-Files created:
+    export WANDB_MODE=disabled
 
-- `output/labels/{phishing,benign,benign_small}.txt`: one `repo_name:owner/repo` per line.
-- `output/datasets/repo/{phishing,benign,benign_small}/2020_apr2025/features.parquet`: repo names with placeholder IDs.
-- `output/datasets/{phishing,benign,benign_small}/features_contents.parquet`: README text per repo (`repo_name`, `readme`, `status_code`).
+For Apple Silicon devices:
 
-Running `prep.py` again overwrites these files.
+    export PYTORCH_ENABLE_MPS_FALLBACK=1
 
-## Step 5: Run the smoke test
+Select the owner-removed configuration:
 
-A short run (a few minutes) on 1,850 phishing repos against the 5,000-repo benign sample. It checks that the environment, paths and GPU work before the full run. Its results are not comparable with the paper, because the class ratio is about 1:3 instead of 1:54.
+    export OCTOWATCH_CONFIG=config_sample_owner_removed.yml
 
-```bash
-export WANDB_MODE=disabled
-python main.py --evals --tags smoke
-```
+Run the content-only model:
 
-The log should show `Found 1 evals matching tags`, then five cross-validation folds and a final training pass. Check that this file exists afterwards:
+    python main_matched.py --evals --tags matched-owner_removed-c-fold1
 
-```
-output/training_metrics/Smoke-Phishing-Content/repo/epoch_metrics.jsonl
-```
+Run the full multimodal model:
 
-## Step 6: Run the README-only evaluation
+    python main_matched.py --evals --tags matched-owner_removed-ctg-fold1
 
-Expect about one hour on an A100 and several hours on smaller GPUs. Run it in a batch job or inside `tmux`/`screen`.
+The sample configurations use one training epoch.
 
-```bash
-export WANDB_MODE=disabled
-python main.py --evals --tags content 2>&1 | tee content_run.log
-```
+Supported modality combinations are C, T, G, CT, CG, TG
+and CTG, where:
 
-Do not use `--tags phishing`. That tag also selects `Phishing-Repo`, `Phishing-Graph`, `Phishing-Stat` and `Phishing-All`, which need ClickHouse or the repository-name encoder.
+- C: Content
+- T: Temporal
+- G: Graph
 
-## Known differences from the paper
+The modality and fold can be selected through the experiment
+tag. Fold numbers range from 1 to 5.
 
-These come from the released code and data, not from this setup. Report them with the results.
+For owner-included experiments, use:
 
-- The release has 1,850 phishing repositories; the paper reports about 2,100.
-- The `[MASK]` replacement of README content described in the paper is not in the released training code. Missing READMEs are empty strings.
-- All phishing repositories have a README, but only about 71% of benign repositories do, so an empty README is a strong benign signal.
-- The final model uses the test set as its validation set for early stopping and threshold selection.
-- The fusion and classifier layers are created lazily on the first forward pass, after the optimizer is built, so they may not be updated during training.
-- The number of epochs comes from `transformer.training.num_epochs` in `config.yml`; the per-eval `num_epochs` is ignored.
+    export OCTOWATCH_CONFIG=config_sample_owner_included.yml
+
+For example:
+
+    python main_matched.py --evals --tags matched-owner_included-ctg-fold1
+
+## 5. Calculate Held-Out Metrics
+
+Return to the repository root:
+
+    cd ../..
+
+Run:
+
+    python matched_baseline_scripts/evaluate_sample.py
+
+The script evaluates completed sample experiments using
+only held-out test repositories.
+
+Reported metrics include accuracy, precision, recall,
+F1-score, MCC and ROC-AUC.
+
+The script also verifies prediction alignment and consistency
+with the predefined cross-validation splits.
+
+## 6. Full Research Experiments
+
+The full dataset construction and baseline experiment
+scripts are included in the repository.
+
+The original experiments used GitHub repository data and
+GH Archive event data from 2025.
+
+The full research datasets, generated caches, trained
+checkpoints and experimental results are not included.
+
+The original experimental configurations are provided under
+src/system/config_stratified_owner_included.yml and
+src/system/config_stratified_owner_removed.yml.
+
+Full reproduction requires the original research inputs,
+dataset preparation, cache preparation and model training.
+
+## 7. GPU Robustness Evaluation
+
+The final GPU evaluation scripts are provided under
+trillium/scripts/.
+
+The original GPU experiments used:
+
+- Python 3.10.13
+- StdEnv/2023
+- Arrow 16.1.0
+- CUDA-enabled PyTorch
+- Slurm
+
+The original dependency and module inventories are provided
+under trillium/.
+
+The scripts expect the following directory structure:
+
+    $PROJECT/OctoWatch/
+        .venv310/
+        huggingface/
+        scripts/
+        project_copy/
+            src/system/
+            experimental datasets and modified inputs
+
+Copy the contents of trillium/scripts/ into the cluster's
+$PROJECT/OctoWatch/scripts/ directory.
+
+Place the project source under
+$PROJECT/OctoWatch/project_copy/.
+
+The original trained owner-removed baseline checkpoints,
+graph caches, predictions and modified experimental inputs
+must be available before running these experiments.
+
+The Hugging Face model must also be cached before submitting
+the offline GPU jobs.
+
+Submit a clean baseline verification job from the cluster's
+scripts directory:
+
+    sbatch --account=ACCOUNT verify_clean_offline_v3.slurm CTG 1
+
+Replace ACCOUNT with the appropriate compute allocation.
+
+The clean verification script supports CT, TG and CTG
+models and folds 1 through 5.
+
+Submit an individual robustness experiment:
+
+    sbatch --account=ACCOUNT --array=1 run_robustness.slurm
+
+Submit the complete robustness experiment array:
+
+    sbatch --account=ACCOUNT --array=1-75 run_robustness.slurm
+
+Experiment assignments are defined in robustness_manifest.csv.
+
+The robustness evaluation uses isolated workspaces under
+$SCRATCH/OctoWatch/ and prevents overwriting existing results.
+
+## 8. Validation and Limitations
+
+The content-only and full multimodal owner-removed sample
+experiments were tested successfully on macOS, including:
+
+- Sample cache preparation
+- Fixed cross-validation splits
+- Model training
+- Checkpoint saving and loading
+- Prediction generation
+- Held-out metric calculation
+
+Both tests used fold 1 and one training epoch.
+
+Other sample configurations and installation on a fresh
+machine have not been independently tested.
+
+The GPU robustness scripts were used for the original
+research experiments but require the full experimental
+inputs and an appropriate GPU environment.
+
+Synthetic sample metrics should not be interpreted as
+research findings.
+
+## 9. Database Configuration
+
+For workflows requiring ClickHouse, configure the following
+environment variables using your own database settings:
+
+- CLICKHOUSE_HOST (default: localhost)
+- CLICKHOUSE_PORT (default: 28123)
+- CLICKHOUSE_USER (default: default)
+- CLICKHOUSE_PASSWORD (default: empty)
+
+Do not commit actual credentials to the repository.
+
+The prepared synthetic sample workflow does not require
+a running ClickHouse database.

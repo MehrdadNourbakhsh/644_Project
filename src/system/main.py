@@ -129,7 +129,7 @@ def main():
         print("Running ML evals from config...")
         update_proc_title("MMFE training")
         try:
-            cclient = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+            cclient = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
         except Exception:
             cclient = None
 
@@ -218,43 +218,118 @@ def main():
             
             # Get random_seed from eval_config, default to 42 if not specified
             random_seed = eval_config.get("random_seed", 42)
+
+            if eval_config.get("fixed_split_file"):
+                import random
+                import numpy as np
+
+                random.seed(random_seed)
+                np.random.seed(random_seed)
+                torch.manual_seed(random_seed)
+
+                if torch.cuda.is_available():
+                    torch.cuda.manual_seed_all(random_seed)
+
+                print(f"[Fixed CV] Random seed initialized: {random_seed}")
             
-            mal_train, mal_test = train_test_split(
-                malicious,
-                test_size=0.2,
-                random_state=random_seed
-            )
+            if eval_config.get("fixed_split_file"):
+                split_path = Path(eval_config["fixed_split_file"])
+                outer_fold = int(eval_config["outer_fold"])
 
-            # Sample malicious training data if malicious_train_sample_ratio is specified
-            malicious_train_sample_ratio = eval_config.get("malicious_train_sample_ratio")
-            if malicious_train_sample_ratio is not None:
-                if not (0 < malicious_train_sample_ratio <= 1.0):
-                    raise ValueError(f"malicious_train_sample_ratio must be between 0 and 1, got {malicious_train_sample_ratio}")
-                if malicious_train_sample_ratio < 1.0:
-                    original_train_size = len(mal_train)
-                    sample_size = int(len(mal_train) * malicious_train_sample_ratio)
-                    if sample_size < 1:
-                        sample_size = 1
-                    mal_train = mal_train.sample(n=sample_size, random_state=random_seed).copy()
-                    print(f"Sampled {len(mal_train)} malicious training samples ({malicious_train_sample_ratio*100:.1f}% of {original_train_size} training samples)")
+                assignments = pd.read_csv(split_path)
+                assignments = assignments[
+                    assignments["outer_fold"] == outer_fold
+                ].copy()
 
-            # contents = get_contents(combined_features["repo_name"].tolist(), config, dataset_id=eval_config.get("id", "default"))
+                assert assignments[identifier_key].is_unique
+                assert combined_features[identifier_key].is_unique
 
-            # 2. Split benign repos randomly (if benign data exists)
-            if len(benign) > 0:
-                ben_train, ben_test = train_test_split(
-                    benign,
+                assert set(assignments[identifier_key]) == set(
+                    combined_features[identifier_key]
+                ), "Repository membership mismatch"
+
+                assignments = assignments.set_index(identifier_key)
+
+                aligned = assignments.loc[
+                    combined_features[identifier_key].tolist()
+                ].reset_index()
+
+                assert (
+                    aligned["label"].astype(int).to_numpy()
+                    == combined_features["malicious"].astype(int).to_numpy()
+                ).all(), "Label mismatch"
+
+                train_df = combined_features.loc[
+                    aligned["split"].eq("train").to_numpy()
+                ]
+
+                val_df = combined_features.loc[
+                    aligned["split"].eq("validation").to_numpy()
+                ]
+
+                test_df = combined_features.loc[
+                    aligned["split"].eq("test").to_numpy()
+                ]
+
+                assert len(train_df) + len(val_df) + len(test_df) == len(combined_features)
+
+                assert not set(train_df.index) & set(val_df.index)
+                assert not set(train_df.index) & set(test_df.index)
+                assert not set(val_df.index) & set(test_df.index)
+
+                val_idx = val_df.index.values
+
+                print(f"[Fixed CV] Outer fold: {outer_fold}")
+
+                for partition, frame in [
+                    ("Train", train_df),
+                    ("Validation", val_df),
+                    ("Test", test_df)
+                ]:
+                    print(
+                        f"[Fixed CV] {partition}: {len(frame)} | "
+                        f"Benign: {(~frame['malicious']).sum()} | "
+                        f"Malicious: {frame['malicious'].sum()}"
+                    )
+
+            else:
+                val_idx = None
+                mal_train, mal_test = train_test_split(
+                    malicious,
                     test_size=0.2,
                     random_state=random_seed
                 )
-                # 3. Combine splits back together
-                train_df = pd.concat([mal_train, ben_train])
-                test_df = pd.concat([mal_test, ben_test])
-            else:
-                # Only malicious data - use all for training, test is empty or same as train
-                print(f"[FineTune] No benign data, using only malicious samples for training")
-                train_df = mal_train
-                test_df = mal_test
+
+                # Sample malicious training data if malicious_train_sample_ratio is specified
+                malicious_train_sample_ratio = eval_config.get("malicious_train_sample_ratio")
+                if malicious_train_sample_ratio is not None:
+                    if not (0 < malicious_train_sample_ratio <= 1.0):
+                        raise ValueError(f"malicious_train_sample_ratio must be between 0 and 1, got {malicious_train_sample_ratio}")
+                    if malicious_train_sample_ratio < 1.0:
+                        original_train_size = len(mal_train)
+                        sample_size = int(len(mal_train) * malicious_train_sample_ratio)
+                        if sample_size < 1:
+                            sample_size = 1
+                        mal_train = mal_train.sample(n=sample_size, random_state=random_seed).copy()
+                        print(f"Sampled {len(mal_train)} malicious training samples ({malicious_train_sample_ratio*100:.1f}% of {original_train_size} training samples)")
+
+                # contents = get_contents(combined_features["repo_name"].tolist(), config, dataset_id=eval_config.get("id", "default"))
+
+                # 2. Split benign repos randomly (if benign data exists)
+                if len(benign) > 0:
+                    ben_train, ben_test = train_test_split(
+                        benign,
+                        test_size=0.2,
+                        random_state=random_seed
+                    )
+                    # 3. Combine splits back together
+                    train_df = pd.concat([mal_train, ben_train])
+                    test_df = pd.concat([mal_test, ben_test])
+                else:
+                    # Only malicious data - use all for training, test is empty or same as train
+                    print(f"[FineTune] No benign data, using only malicious samples for training")
+                    train_df = mal_train
+                    test_df = mal_test
             
             # Convert DataFrame indices to positional indices (numpy array for consistent indexing)
             # Since combined_features has consecutive indices starting at 0, these are already positional
@@ -282,6 +357,10 @@ def main():
                 repo_to_split = {}
                 for idx in _materialize_indices(train_idx):
                     repo_to_split[combined_features.loc[idx, identifier_key]] = "train"
+                if val_idx is not None:
+                    for idx in _materialize_indices(val_idx):
+                        repo_to_split[combined_features.loc[idx, identifier_key]] = "validation"
+
                 for idx in _materialize_indices(test_idx):
                     repo_to_split[combined_features.loc[idx, identifier_key]] = "test"
 
@@ -386,7 +465,7 @@ def main():
                         feature_columns_to_drop.append("y_prob")
                     
                     # Apply variant dropped features for each variant
-                    for variant in config.get("variants", [{}]):
+                    for variant in (config.get("variants") or [{}]):
                         variant_drop = variant.get("dropped_features", [])
                         if variant_drop:
                             feature_columns_to_drop.extend(variant_drop)
@@ -409,7 +488,7 @@ def main():
                     class_obj=class_obj,
                     y=combined_features["malicious"].values,
                     train_idx=train_idx,
-                    test_idx=test_idx,
+                    test_idx=val_idx if eval_config.get("fixed_split_file") else test_idx,
                     statistical_features=statistical_features,
                     file_contents=combined_content_features,
                     pred=True,
@@ -436,7 +515,8 @@ def main():
                     raw_statistical=statistical_features,
                     dropped_features=variant_dropped_features,
                     file_contents=combined_content_features,
-                    identifier_key=identifier_key
+                    identifier_key=identifier_key,
+                    return_after_graph=False
                 )
                 # Persist per-repo embeddings next to cached model for downstream analysis
                 embeddings_payload = getattr(eval_results, 'attrs', {}).get('embeddings') if hasattr(eval_results, 'attrs') else None
@@ -593,7 +673,7 @@ def main():
         
         current_date = start_date
         client = Client('localhost', port=29000, connect_timeout=10, send_receive_timeout=30)
-        cclient = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        cclient = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
         # if any evals in evals_to_run are npm, if so, set use_npm=true
         use_npm = any((eval_cfg.get("multimodal") or {}).get("content") for eval_cfg in evals_to_run)
 
@@ -720,7 +800,7 @@ def main():
                 
     #             current_date = start_date
     #             client = Client('localhost', port=29000, connect_timeout=10, send_receive_timeout=30)
-    #             cclient = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+    #             cclient = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
     #             cached = {}
                 
     #             # Initialize set to track already processed repositories when using --diff
@@ -889,7 +969,7 @@ def main():
         repo_names = []
         current_date = start_date
         client = Client('localhost', port=29000, connect_timeout=10, send_receive_timeout=30)
-        cclient = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        cclient = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
         
         while current_date <= end_date:
             date_str = current_date.strftime('%Y-%m-%d')

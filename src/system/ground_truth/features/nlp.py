@@ -190,7 +190,7 @@ def pretrain(config, repo_names, y=None, train_idx=None, test_idx=None):
 
     # --------- MLM Training Setup ---------
     # Use standard MLM with the encoder only
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    device = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
     base_encoder.to(device)
     
     # Initialize MLM head properly before training
@@ -806,7 +806,7 @@ def get_nlp_features_transformer(config, repo_names, exp_name, class_obj, y=None
             print(f"Saving training metrics to: {metrics_file}")
 
             # Training loop
-            device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+            device = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
             model.to(device)
             if training_method == 'classification':
                 criterion = criterion.to(device)
@@ -914,7 +914,7 @@ def get_nlp_features_transformer(config, repo_names, exp_name, class_obj, y=None
     
     # Extract embeddings for all repository names with batching
     embeddings = []
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    device = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
     base_model.to(device)
     
     all_preds = []
@@ -1027,7 +1027,7 @@ def eval_nlp_features_cached_transformer(config, repo_names, exp_name, class_obj
     base_model.eval()
     
     # Extract embeddings for all repository names with batching
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    device = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
     if 'base_model' in locals() and hasattr(base_model, 'to'):
         base_model.to(device)
     

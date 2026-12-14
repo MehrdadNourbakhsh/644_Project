@@ -1,3 +1,72 @@
+# Robustness of Multimodal Malicious GitHub Repository Detection
+
+CMPUT 644 - Final Course Project  
+University of Alberta
+
+## Project Overview
+
+This project extends the OctoWatch framework introduced in
+*Beyond the Stars: Multimodal Detection of Scams on GitHub*
+to evaluate its robustness against single-modal and
+cross-modal adversarial evasion.
+
+The experiments consider content, temporal and graph
+modalities, including comparisons between owner-included
+and owner-removed datasets.
+
+## Running the Code
+
+See [RUNNING.md](RUNNING.md) for environment setup,
+sample dataset preparation, model training, evaluation
+and GPU robustness experiment instructions.
+
+## Code and Sample Data
+
+| Path | Description |
+| --- | --- |
+| `build_clean_dataset.py` | Dataset construction utilities |
+| `build_two_datasets.py` | Matched owner-included and owner-removed dataset construction |
+| `matched_baseline_scripts/` | Baseline preparation and evaluation |
+| `multimodal_scripts/` | Multimodal baseline and dataset preparation experiments |
+| `preliminary_content_robustness/scripts/` | Robustness evaluation scripts |
+| `src/system/` | Extended OctoWatch implementation and experiment configurations |
+| `sample_data/` | Synthetic sample datasets and generation script |
+| `trillium/` | GPU robustness evaluation and clean baseline verification |
+
+Two synthetic sample datasets are provided to demonstrate
+code execution without distributing the original research
+datasets or malicious repository contents.
+
+Content-only and full multimodal sample training, inference
+and held-out evaluation have been tested successfully.
+
+Original research results, trained checkpoints and generated
+experiment outputs are not included in this submission.
+
+## Full Research Datasets
+
+The final datasets used in the reported experiments,
+including the baseline and modified datasets, are
+available through restricted Google Drive access:
+
+https://drive.google.com/drive/folders/1gnFxeUAZcAIC347vhqGXRb9c-eDLolls?usp=sharing
+
+Access must be requested and is subject to the
+original data-use restrictions.
+
+The synthetic sample datasets included in this
+repository can be used to test the implementation
+without accessing the full research datasets.
+
+## Original Framework
+
+This project builds upon OctoWatch. The original framework
+documentation is retained below for attribution and reference.
+Its data paths and execution instructions refer to the original
+release, rather than the course project sample workflow.
+
+---
+
 # Beyond the Stars: Multimodal Detection of Scams on GitHub
 
 <p align="center">

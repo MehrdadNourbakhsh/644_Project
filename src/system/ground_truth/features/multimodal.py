@@ -234,7 +234,7 @@ def evaluate_multimodal_model(model, tokenizer, repo_to_idx, graph_features, rep
         else:
             num_neighbors = [100] * gnn_layers
     print("Using num_neighbors:", num_neighbors)
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    device = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
     model.eval()
     
     # # Create idx_to_position mapping if using graph features
@@ -926,8 +926,20 @@ def train_multimodal_model_with_files(graph_features, repo_names, config, exp_na
     statistical_dim = 0
     normalized_statistical_features = None
     stat_scaler_params = {}
-    # Build 5-fold CV iterations when training: (current_train_idx, current_val_idx, is_final) per iteration
-    if train_idx is not None and y is not None:
+    # Build training iterations using fixed validation when provided.
+    if eval_config and eval_config.get("fixed_split_file"):
+        assert train_idx is not None
+        assert test_idx is not None
+        assert len(test_idx) > 0
+        assert not set(train_idx) & set(test_idx)
+
+        training_iterations = [
+            (train_idx, test_idx, True)
+        ]
+
+        print("[Fixed CV] Using predefined training and validation partitions")
+
+    elif train_idx is not None and y is not None:
         train_idx_arr = np.asarray(train_idx)
         y_train = np.array([y[i] for i in train_idx_arr])
         if len(train_idx_arr) >= N_CV_FOLDS and len(np.unique(y_train)) >= 2:
@@ -959,6 +971,7 @@ def train_multimodal_model_with_files(graph_features, repo_names, config, exp_na
                 # Compute initial scaler from training data
                 # This will be replaced with pretrained scaler params if fine-tuning is enabled
                 scaler = StandardScaler()
+                statistical_features = statistical_features.fillna(0)
                 train_stat_features = statistical_features.iloc[train_idx]
                 scaler.fit(train_stat_features)
                 stat_scaler_params["mean"] = scaler.mean_.tolist()
@@ -1021,7 +1034,7 @@ def train_multimodal_model_with_files(graph_features, repo_names, config, exp_na
             )
 
         # Initialize device early for pretrained model loading
-        device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        device = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
 
         # Load pretrained model for fine-tuning if enabled
         if fine_tune_enabled and pretrained_model_name:
@@ -1778,7 +1791,11 @@ def train_multimodal_model_with_files(graph_features, repo_names, config, exp_na
             if test_idx is not None and len(test_idx) > 0:
                 eval_metrics = evaluate_multimodal_model(
                     model, tokenizer, repo_to_idx, graph_features, repo_names, labels_all,
-                    test_idx, config, normalized_statistical_features, nlp=nlp, optimize_threshold=True, file_inputs=file_inputs_all,
+                    test_idx, config, normalized_statistical_features, nlp=nlp,
+                    optimize_threshold=not bool(
+                        eval_config and eval_config.get("fixed_split_file")
+                    ),
+                    file_inputs=file_inputs_all,
                     eval_config=eval_config
                 )
 
@@ -1786,7 +1803,14 @@ def train_multimodal_model_with_files(graph_features, repo_names, config, exp_na
             scheduler.step(current_val_f1)
 
             # Early stopping logic
-            if eval_metrics and eval_metrics['f1'] > best_val_f1:
+            if eval_metrics and (
+                eval_metrics['f1'] > best_val_f1
+                or (
+                    eval_config
+                    and eval_config.get("fixed_split_file")
+                    and best_model_state is None
+                )
+            ):
                 best_val_f1 = eval_metrics['f1']
                 best_eval_metrics = dict(eval_metrics)
                 patience_counter = 0
@@ -1848,6 +1872,19 @@ def train_multimodal_model_with_files(graph_features, repo_names, config, exp_na
         if not is_final and best_eval_metrics is not None:
             cv_metrics_list.append(best_eval_metrics)
         if is_final:
+            if eval_config and eval_config.get("fixed_split_file"):
+                assert best_model_state is not None, "No validation checkpoint saved"
+
+                model.load_state_dict({
+                    k: v.to(device)
+                    for k, v in best_model_state.items()
+                })
+
+                print(
+                    f"[Fixed CV] Restored best validation checkpoint "
+                    f"(F1={best_val_f1:.4f})"
+                )
+
             write_cached_transformer_model(config, exp_name, class_obj, model, stat_scaler_params, model_name=model_name, file_max_length=file_max_length)
             print(f"Saved multi-modal model (with file support) and metadata to cache")
 
@@ -1923,7 +1960,7 @@ def eval_multimodal_features_cached(config, repo_names, exp_name, class_obj, ret
     tokenizer = get_tokenizer(model, model_name=model_name)
     
     # Set up device
-    device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    device = torch.device('cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu')
     model = model.to(device)
     
     batch_size = transformer_config.get('inference_batch_size', 128)
@@ -1957,7 +1994,7 @@ def eval_multimodal_features_cached(config, repo_names, exp_name, class_obj, ret
             if cclient is None:
                 # Try to create a clickhouse client if none provided
                 import clickhouse_connect
-                cclient = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+                cclient = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
             relationships, repo_first_seen, actor_first_seen = get_relationships_from_repo_list(repo_names, actor_names, cclient)
             
             # Save relationships for future use
@@ -1986,22 +2023,32 @@ def eval_multimodal_features_cached(config, repo_names, exp_name, class_obj, ret
     # Prepare statistical features if the model expects them
     stat_df = None
     if use_stat:
-        stat_df = get_stat_features(repo_names, actor_logins=[], event_data=config.get('event_data', '2020_apr2025'), identifier_key=identifier_key).drop_duplicates(identifier_key)
-        # need to join with eval_repo_names to ensure correct order. fill with 0's if missing
+        if statistical is not None:
+            stat_df = statistical.copy().reset_index(drop=True)
+
+            if len(stat_df) != len(repo_names):
+                raise ValueError(
+                    "Statistical features and repository names are misaligned"
+                )
+
+            print("[Eval] Using provided local statistical features")
+        else:
+            stat_df = get_stat_features(repo_names, actor_logins=[], event_data=config.get('event_data', '2020_apr2025'), identifier_key=identifier_key).drop_duplicates(identifier_key)
+            # need to join with eval_repo_names to ensure correct order. fill with 0's if missing
         
-        # Keep only numeric columns and align to eval_repo_names_final order
-        stat_df = pd.merge(
-            pd.DataFrame({identifier_key: repo_names}),
-            stat_df,
-            on=identifier_key,
-            how="left"
-        )
-        # Drop standard metadata columns
-        columns_to_drop = ["actor_login", "actor_id", "repo_id", "repo_name", "package_name", "creation_date"]
-        # Also drop variant-specified features if provided
-        if dropped_features:
-            columns_to_drop.extend(dropped_features)
-        stat_df = stat_df.drop(columns=columns_to_drop, errors='ignore')
+            # Keep only numeric columns and align to eval_repo_names_final order
+            stat_df = pd.merge(
+                pd.DataFrame({identifier_key: repo_names}),
+                stat_df,
+                on=identifier_key,
+                how="left"
+            )
+            # Drop standard metadata columns
+            columns_to_drop = ["actor_login", "actor_id", "repo_id", "repo_name", "package_name", "creation_date"]
+            # Also drop variant-specified features if provided
+            if dropped_features:
+                columns_to_drop.extend(dropped_features)
+            stat_df = stat_df.drop(columns=columns_to_drop, errors='ignore')
         scaler = StandardScaler()
         mean = model_metadata.get("stat_scaler_params", {}).get("mean")
         std = model_metadata.get("stat_scaler_params", {}).get("std")

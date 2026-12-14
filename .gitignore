@@ -13,3 +13,25 @@ venv/
 .DS_Store
 src/analysis_644/output/
 src/attacks_644/output/
+
+# Generated experiment outputs
+src/system/output*/
+**/transformer_model_cache/
+**/training_metrics/
+**/matched_baseline_results/
+**/wandb/
+
+# Generated model files
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.npy
+*.npz
+
+# Local environments and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key

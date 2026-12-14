@@ -1,0 +1,19 @@
+
+Currently Loaded Modules:
+  1) mii/1.1.2           8) libfabric/1.18.0      15) StdEnv/2023       ([1;31mS[0m)
+  2) CCconfig            9) pmix/4.2.4            16) python/3.10.13    ([1;34mt[0m)
+  3) gentoo/2023   ([1;31mS[0m)  10) ucc/1.2.0             17) ipykernel/2024a
+  4) [2mgcccore/.12.3[0m (H)  11) openmpi/4.1.5    ([1;31mm[0m)  18) scipy-stack/2024a ([1;32mmath[0m)
+  5) gcc/12.3      ([1;34mt[0m)  12) flexiblas/3.3.1       19) arrow/16.1.0      ([1;34mt[0m)
+  6) hwloc/2.9.1        13) aocl-blas/5.1
+  7) ucx/1.14.1         14) aocl-lapack/5.1
+
+  Where:
+   [1;31mS[0m:     Module is Sticky, requires --force to unload or purge
+   [1;31mm[0m:     MPI implementations / Implémentations MPI
+   [1;32mmath[0m:  Mathematical libraries / Bibliothèques mathématiques
+   [1;34mt[0m:     Tools for development / Outils de développement
+   H:                Hidden Module
+
+ 
+
