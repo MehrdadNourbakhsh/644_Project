@@ -1,0 +1,852 @@
+datasets:
+- id: benign
+  name: benign
+  notes: Dataset of benign repos
+  report_path: ./output/labels/benign.txt
+- id: benign_small
+  name: benign_small
+  report_path: ./output/labels/benign_small.txt
+- id: benign_20k
+  name: benign_20k
+  notes: 20K benign repositories
+  report_path: ./output/labels/benign_20k.txt
+- id: phishing
+  name: phishing
+  notes: Dataset of phishing scams
+  report_path: ./output/labels/phishing.txt
+- id: stargazer
+  name: stargazer
+  notes: Dataset of stargazer repos
+  report_path: ../../data/stargazer/ground_truth.txt
+- id: custom_highactivity_phish_retrain_unknown_fp_085_malicious
+  name: custom_highactivity_phish_retrain_unknown_fp_085_malicious
+  notes: Retraining malicious cohort built from unknown high-confidence false positives
+  report_path: ./output/retraining/datasets/custom_highactivity_phish_retrain_unknown_fp_085_malicious.txt
+- id: custom_highactivity_phish_retrain_unknown_fp_085_benign
+  name: custom_highactivity_phish_retrain_unknown_fp_085_benign
+  notes: Retraining benign cohort paired with unknown high-confidence false positives
+  report_path: ./output/retraining/datasets/custom_highactivity_phish_retrain_unknown_fp_085_benign.txt
+evals:
+- name: Matched-owner_removed-C-Fold1
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-c
+  - matched-owner_removed-c-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-C-Fold2
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-c
+  - matched-owner_removed-c-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-C-Fold3
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-c
+  - matched-owner_removed-c-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-C-Fold4
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-c
+  - matched-owner_removed-c-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-C-Fold5
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-c
+  - matched-owner_removed-c-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-T-Fold1
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-t
+  - matched-owner_removed-t-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-T-Fold2
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-t
+  - matched-owner_removed-t-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-T-Fold3
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-t
+  - matched-owner_removed-t-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-T-Fold4
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-t
+  - matched-owner_removed-t-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-T-Fold5
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-t
+  - matched-owner_removed-t-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-G-Fold1
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-g
+  - matched-owner_removed-g-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-G-Fold2
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-g
+  - matched-owner_removed-g-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-G-Fold3
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-g
+  - matched-owner_removed-g-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-G-Fold4
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-g
+  - matched-owner_removed-g-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-G-Fold5
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-g
+  - matched-owner_removed-g-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CT-Fold1
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ct
+  - matched-owner_removed-ct-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CT-Fold2
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ct
+  - matched-owner_removed-ct-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CT-Fold3
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ct
+  - matched-owner_removed-ct-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CT-Fold4
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ct
+  - matched-owner_removed-ct-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CT-Fold5
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: false
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ct
+  - matched-owner_removed-ct-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CG-Fold1
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-cg
+  - matched-owner_removed-cg-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CG-Fold2
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-cg
+  - matched-owner_removed-cg-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CG-Fold3
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-cg
+  - matched-owner_removed-cg-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CG-Fold4
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-cg
+  - matched-owner_removed-cg-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CG-Fold5
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: false
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-cg
+  - matched-owner_removed-cg-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-TG-Fold1
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-tg
+  - matched-owner_removed-tg-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-TG-Fold2
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-tg
+  - matched-owner_removed-tg-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-TG-Fold3
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-tg
+  - matched-owner_removed-tg-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-TG-Fold4
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-tg
+  - matched-owner_removed-tg-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-TG-Fold5
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: false
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-tg
+  - matched-owner_removed-tg-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CTG-Fold1
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ctg
+  - matched-owner_removed-ctg-fold1
+  random_seed: 42
+  outer_fold: 1
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CTG-Fold2
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ctg
+  - matched-owner_removed-ctg-fold2
+  random_seed: 42
+  outer_fold: 2
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CTG-Fold3
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ctg
+  - matched-owner_removed-ctg-fold3
+  random_seed: 42
+  outer_fold: 3
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CTG-Fold4
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ctg
+  - matched-owner_removed-ctg-fold4
+  random_seed: 42
+  outer_fold: 4
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+- name: Matched-owner_removed-CTG-Fold5
+  malicious: matched_owner_removed_phishing
+  benign: matched_owner_removed_benign
+  class_obj: repo
+  nlp: multimodal
+  multimodal:
+    nlp: false
+    graph: true
+    statistical: true
+    content: true
+  use_multimodal: true
+  event_data: calendar2025
+  num_epochs: 5
+  tags:
+  - matched-baseline
+  - owner_removed
+  - matched-ctg
+  - matched-owner_removed-ctg-fold5
+  random_seed: 42
+  outer_fold: 5
+  fixed_split_file: ./output_stratified_owner_removed/splits/fixed_splits.csv
+variants:
+- {}
+default_date: '2025-03-03'
+output_dir: ./output_stratified_owner_removed
+free_tail: 120000
+premium_tail: 360000
+ground_truth:
+  n_benign_samples: 10000
+  benign_sources:
+  - random
+  - long_tail
+  - sourcefinder
+retraining_dataset_profile: none
+retraining_dataset_profiles:
+  unknown_fp_085:
+    source_jsonl: ./output/retraining/scam.jsonl
+    unknown_filter:
+      set: unknown
+      predicted_label: 0
+      min_prediction_prob_1_exclusive: 0.85
+    eval_overrides:
+      CustomGitHubPhishingHA-ContentRepoStat-retrain:
+        malicious: custom_highactivity_phish_retrain_unknown_fp_085_malicious
+        benign: custom_highactivity_phish_retrain_unknown_fp_085_benign
+virustotal:
+  max_wait: 60
+  poll_interval: 0.1
+  max_workers: 8
+model:
+  random_state: 42
+  test_size: 0.2
+  n_estimators: 100
+  max_depth: 10
+transformer:
+  model_name: answerdotai/ModernBERT-base
+  training_method: classification
+  num_classes: 2
+  dropout_rate: 0
+  max_length: 85
+  embedding_dim: 768
+  projection_dim: 32
+  freeze_bert: true
+  inference_batch_size: 2
+  training:
+    use_pretrained: false
+    regularizer: l2
+    batch_size: 2
+    num_workers: 0
+    learning_rate: 1e-3
+    num_epochs: 5
+    use_mixed_precision: false
+    pin_memory: false
+    persistent_workers: false
+    prefetch_factor: 2
+    fused_optimizer: false
+  contrastive_loss:
+    temperature: 0.1
+    class_weighting:
+      enabled: true
+      method: imbalanced
+      false_positive_weight: 1
+      false_negative_weight: 1
+  contrastive_stage:
+    num_epochs: 5
+    learning_rate: 1e-4
+    batch_size: 64
+    projection_dim: 128
+    temperature: 0.1
+    class_weighting:
+      enabled: true
+      fp_weight: 1.0
+      fn_weight: 1.0
+  classification_stage:
+    num_epochs: 5
+    learning_rate: 1e-3
+gnn:
+  hidden_dim: 128
+  num_layers: 2
+  dropout: 0.1
+fusion:
+  hidden_dim: 128
+  dropout: 0.1
+  type: concat
+  num_layers: 1
+file_contents:
+  model_name: answerdotai/ModernBERT-base
+  projection_dim: 32
+  max_length: 256

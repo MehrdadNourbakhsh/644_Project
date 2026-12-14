@@ -73,7 +73,7 @@ def get_github_events_by_actor(actor_logins, event_data, client=None, batch_size
         pandas.DataFrame: DataFrame containing the query results.
     """
     if client is None:
-        client = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        client = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
     
     # Create a DataFrame with actor_logins
     actor_logins = list(actor_logins)
@@ -202,7 +202,7 @@ def get_github_events_by_repo(repo_names, event_data="2020_apr2025", client=None
         pandas.DataFrame: DataFrame containing the query results.
     """
     if client is None:
-        client = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        client = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
     
     # Create a DataFrame with repo_names
     temp_df = pd.DataFrame({'repo_name': repo_names})
@@ -375,7 +375,7 @@ def get_features_from_ids(actor_ids, repo_ids, event_data, client=None):
         tuple: (actor_features_df, repo_features_df) DataFrames containing the feature rows
     """
     if client is None:
-        client = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        client = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
     
     actor_features_df = pd.DataFrame()
     repo_features_df = pd.DataFrame()
@@ -502,7 +502,7 @@ def get_features_from_ti_sources(config_path=None, client=None, actor_ids=None, 
         raise ValueError("Either config_path, report, or actor_ids/repo_ids must be provided")
         
     if client is None:
-        client = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        client = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
     
     actor_ids = []
     repo_ids = []
@@ -610,7 +610,7 @@ def get_actor_repo_mappings(repo_ids, client=None, batch_size=750, eval_param=Fa
         pandas.DataFrame: DataFrame containing actor_id, repo_id, actor_login, and repo_name
     """
     if client is None:
-        client = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        client = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
     
     if eval_param == "sourcefinder":
         print("DOING SOURCEFINDER QUERy")
@@ -746,7 +746,7 @@ def get_actor_ids_from_logins(actor_logins, client=None, batch_size=1000):
         pandas.DataFrame: DataFrame containing actor_id and actor_login
     """
     if client is None:
-        client = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        client = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
     
     query_template = """
     SELECT DISTINCT actor_id, actor_login

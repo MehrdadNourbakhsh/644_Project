@@ -22,7 +22,7 @@ def get_npm_events(packages, client=None, batch_size=1000):
         pandas.DataFrame: DataFrame containing the query results.
     """
     if client is None:
-        client = clickhouse_connect.get_client(host="localhost", port=28123, username="default", password="")
+        client = clickhouse_connect.get_client(host=__import__("os").getenv("CLICKHOUSE_HOST", "localhost"), port=int(__import__("os").getenv("CLICKHOUSE_PORT", "28123")), username=__import__("os").getenv("CLICKHOUSE_USER", "default"), password=__import__("os").getenv("CLICKHOUSE_PASSWORD", ""))
     
     # Create a DataFrame with actor_logins
     package_names = list(packages)
